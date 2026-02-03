@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Charmitha 💘</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ffd1ff);
+  background-size: 400% 400%;
+  animation: bgMove 12s ease infinite;
+  text-align: center;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  padding: 20px;
+  width: 100%;
+  max-width: 600px;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+  color: white;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  margin-bottom: 30px;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+button {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  padding: 14px 32px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+#yesBtn {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: white;
+}
+
+#noBtn {
+  background: white;
+  color: #ff416c;
+  position: absolute;
+}
+
+.buttons {
+  margin-top: 20px;
+}
+
+.message-box {
+  color: #444;
+  font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+  min-height: 220px;
+  white-space: pre-line;
+}
+
+.cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.2em;
+  background: #ff4b2b;
+  margin-left: 5px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.message {
+  color: white;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  animation: fadeIn 0.6s ease;
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(-120vh) scale(1.6); opacity: 0; }
+}
+
+/* LETTER CARD (page 2) */
+.letter-card {
+  background: #fffafc;
+  padding: 28px 24px;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  border: 2px solid #ffd6e8;
+  text-align: left;
+}
+
+/* ENVELOPE PAGE (page 3) */
+.envelope-container {
+  position: relative;
+  width: 320px;
+  height: 200px;
+  margin: auto;
+  perspective: 1000px;
+}
+
+.envelope {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: pointer;
+  transition: transform 1s ease;
+}
+
+.envelope-base {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ffccd5;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  z-index: 1;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: #ff9aa2;
+  clip-path: polygon(0 0, 100% 0, 50% 55%);
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 1s ease;
+  z-index: 3;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(-180deg);
+}
+
+.envelope-slide {
+  transform: translateX(-350px) rotate(-5deg);
+}
+
+.letter-paper {
+  position: absolute;
+  width: 90%;
+  left: 5%;
+  bottom: 0;
+  height: 0;
+  background: #fffafc;
+  padding: 24px;
+  border-radius: 12px;
+  border: 2px solid #ffd6e8;
+  z-index: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  transition: all 1.2s ease;
+}
+
+.envelope.open + .letter-paper {
+  bottom: -20px;
+  height: 400px; /* fully visible paper */
+}
+
+.letter-paper .message-box {
+  color: #444;
+  font-size: clamp(1.05rem, 3.5vw, 1.35rem);
+  line-height: 1.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+  <h1>Bujjima 💕<br>Will you be my Valentine?</h1>
+  <div class="buttons">
+    <button id="yesBtn" onclick="sayYes()">Yes 💖</button>
+    <button id="noBtn">No 🥺💔</button>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+let yesScale = 1;
+
+function noPressed() {
+  yesScale += 0.25;
+  yesBtn.style.transform = `scale(${yesScale})`;
+  noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+}
+
+noBtn.addEventListener("click", noPressed);
+noBtn.addEventListener("mouseover", noPressed);
+noBtn.addEventListener("touchstart", noPressed);
+
+function typeText(element, text, speed = 40, done) {
+  let i = 0;
+  element.innerHTML = "";
+  const cursor = document.createElement("span");
+  cursor.className = "cursor";
+  element.appendChild(cursor);
+
+  const interval = setInterval(() => {
+    cursor.insertAdjacentText("beforebegin", text.charAt(i));
+    i++;
+    if (i >= text.length) {
+      clearInterval(interval);
+      cursor.remove();
+      if (done) done();
+    }
+  }, speed);
+}
+
+/* PAGE 2 – CELEBRATION */
+function sayYes() {
+  document.body.innerHTML = `
+    <div class="container">
+      <div class="letter-card">
+        <div class="message-box" id="typeBox"></div>
+      </div>
+      <div class="buttons">
+        <button id="nextBtn" style="display:none;" onclick="loveLetter()">Open Letter ✉️</button>
+      </div>
+    </div>
+  `;
+
+  const text =
+`YAYYYY 😚💖
+
+Charmitha ❤️
+You made Mahant
+the happiest ever 🥹💞`;
+
+  typeText(document.getElementById("typeBox"), text, 40, () => {
+    document.getElementById("nextBtn").style.display = "inline-block";
+  });
+}
+
+/* PAGE 3 – ENVELOPE ANIMATION + LETTER SLIDE OUT */
+function loveLetter() {
+  document.body.innerHTML = `
+    <div class="container">
+      <div class="envelope-container">
+        <div class="envelope" onclick="openEnvelope(this)">
+          <div class="envelope-base"></div>
+          <div class="envelope-flap"></div>
+        </div>
+        <div class="letter-paper">
+          <div class="message-box" id="letterBox"></div>
+        </div>
+      </div>
+      <div class="buttons">
+        <button id="surpriseBtn" style="display:none;" onclick="pageFour()">Next Surprise 🎁</button>
+      </div>
+    </div>
+  `;
+}
+
+function openEnvelope(el) {
+  if (el.classList.contains("open")) return;
+
+  el.classList.add("open"); // flap opens
+  el.classList.add("envelope-slide"); // envelope slides left
+
+  const letter = `My Dearest Charmitha 💖,
+
+This letter is just a small attempt to show you what my heart says. Every word here is holding a tiny piece of my feelings, all leading to the same truth: I’m really, really lucky to have you. Lucky to know you, to care about you, and to call you mine.
+
+So if you ever wonder where you fit in my world, just know this — you’re the part that connects everything together, the reason these words exist, and the smile I carry even when you’re not right next to me.
+
+Yours forever,
+Mahii 💘`;
+
+  setTimeout(() => {
+    typeText(document.getElementById("letterBox"), letter, 30, () => {
+      document.getElementById("surpriseBtn").style.display = "inline-block";
+    });
+  }, 1200);
+}
+
+/* PAGE 4 – HEART PICK */
+function pageFour() {
+  document.body.innerHTML = `
+    <div class="container">
+      <div class="message">
+        Pick a heart 💖<br><br>
+        <button onclick="showSecret('I love you endlessly 💞')">💗</button>
+        <button onclick="showSecret('You’re mine forever ✨')">💓</button>
+        <button onclick="showSecret('lets never end this 🥰')">💖</button>
+      </div>
+    </div>
+  `;
+}
+
+/* SECRET MESSAGE */
+function showSecret(text) {
+  document.body.innerHTML = `
+    <div class="container">
+      <div class="message">
+        ${text}<br><br>
+        💘💘💘<br><br>
+        <button onclick="location.reload()">Restart 💌</button>
+      </div>
+    </div>
+  `;
+}
+
+/* Floating hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = Math.random() > 0.5 ? "💖" : "✨";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = 20 + Math.random() * 25 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 250);
+
+</script>
+</body>
+</html>
+
